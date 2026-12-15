@@ -1,18 +1,12 @@
-<p align="center">
-  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
-</p>
+# Egulu Cloud SDK for TypeScript
 
-<h1 align="center">Egulu Cloud SDK for TypeScript</h1>
+[![Release v0.1.0](docs/release.svg)](https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/v0.1.0) [![Node.js · 20+](docs/runtime.svg)](#install) [![Apache License 2.0](docs/license.svg)](LICENSE)
 
-<p align="center">Call the Egulu Cloud API from Node.js with ES modules and bundled TypeScript declarations.</p>
+Query the Egulu API from Node.js and page through resources with an async iterator. The package includes TypeScript declarations.
 
-<p align="center">
-  <a href="https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
-  <a href="https://egulu.cloud/developers">Documentation</a> &nbsp;·&nbsp;
-  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Egulu-Cloud/sdk-typescript/issues">Issues</a> &nbsp;·&nbsp;
-  <a href="https://egulu.cloud/">Egulu Cloud</a>
-</p>
+[**Install**](#install) &nbsp; · &nbsp; [First request](#list-available-locations) &nbsp; · &nbsp; [Documentation](https://egulu.cloud/developers) &nbsp; · &nbsp; [API reference](https://docs.egulu.cloud/api/) &nbsp; · &nbsp; [Issues](https://github.com/Egulu-Cloud/sdk-typescript/issues)
+
+[![TYPESCRIPT example — const result = await client.locationsList();](docs/example.png)](#list-available-locations)
 
 ## Install
 
@@ -62,3 +56,5 @@ The [v0.1.0 release](https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/
 - [Report a client issue](https://github.com/Egulu-Cloud/sdk-typescript/issues) with your SDK version and Node.js version. Include a minimal example using sample data.
 - For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
 - Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Egulu Cloud](https://egulu.cloud/)
