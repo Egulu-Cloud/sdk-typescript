@@ -1,43 +1,64 @@
-# Egulu Cloud TypeScript SDK (`egulu-sdk`)
+<p align="center">
+  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
+</p>
 
-Use the Egulu API from Node.js or TypeScript. The package includes ESM modules and type declarations and has no runtime dependencies.
+<h1 align="center">Egulu Cloud SDK for TypeScript</h1>
+
+<p align="center">Call the Egulu Cloud API from Node.js with ES modules and bundled TypeScript declarations.</p>
+
+<p align="center">
+  <a href="https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/developers">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Egulu-Cloud/sdk-typescript/issues">Issues</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/">Egulu Cloud</a>
+</p>
 
 ## Install
+
+Use Node.js 20 or later. This command installs the versioned release archive with npm. The SDK has no runtime dependencies.
 
 ```sh
 npm install https://github.com/Egulu-Cloud/sdk-typescript/releases/download/v0.1.0/egulu-sdk-0.1.0.tgz
 ```
 
-## Quickstart
+## List available locations
+
+Supply a short-lived Egulu access token through the `PLAT_ACCESS_TOKEN` environment variable in the process running the example. Keep the token out of source files and logs.
+
+Save the following as `locations.mjs`. The same imports work in a TypeScript project configured for ES modules.
 
 ```js
 import { Client, DefaultEguluCredential } from "egulu-sdk";
 
 const client = new Client({
-  baseUrl: process.env.PLAT_API ?? "https://api.egulu.cloud",
+  baseUrl: "https://api.egulu.cloud",
   credential: new DefaultEguluCredential(),
 });
 
-const locations = await client.locationsList();
-console.log(locations);
+const result = await client.locationsList();
+console.log(JSON.stringify(result, null, 2));
 ```
 
-See `examples/quickstart.js` for a complete runnable example.
+Run `node locations.mjs`. The response includes a `locations` array. This request creates no resources. A [runnable example](examples/quickstart.js) is also included in the repository.
 
-## Pagination and operations
+## Read results one page at a time
 
-- `client.paginate("Instances_list", { project, location })` is an async generator over every item following `nextPageToken`; `paginateAll` collects them.
-- `wait(client, operation)` polls `:wait` respecting `Retry-After` until the long-running operation finishes.
-- API errors raise `ProblemError` (RFC 9457) with `.status` and `.code`.
+If you have an existing project, the async iterator below follows page tokens for you. Add it after the client initialization above and substitute your project and location.
 
-## Licence
+```js
+const scope = { project: "my-project", location: "fi-hel1" };
+for await (const instance of client.paginate("Instances_list", scope)) {
+  console.log(instance.name);
+}
+```
 
-Licensed under the Apache License, Version 2.0 (`Apache-2.0`). See `LICENSE`.
+Use `paginateAll` when you need the entire collection in memory. API failures raise `ProblemError`. Inspect `status` and `code` to distinguish an expired token from an access or configuration problem. Keep the client and its credentials in server-side code.
 
-## Downloads and support
+## Releases and support
 
-[Version 0.1.0](https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/v0.1.0) includes SHA-256 checksums and a software bill of materials. Download the assets and SHA256SUMS into one directory and run `sha256sum -c SHA256SUMS` on Linux to check the files.
+The [v0.1.0 release](https://github.com/Egulu-Cloud/sdk-typescript/releases/tag/v0.1.0) includes [SHA-256 checksums](SHA256SUMS) and software bills of materials in SPDX format. This project uses the [Apache License 2.0](LICENSE).
 
-[Developer guide](https://egulu.cloud/developers) · [API reference](https://docs.egulu.cloud/api/) · [Report a problem](https://github.com/Egulu-Cloud/sdk-typescript/issues) · [Private support](https://egulu.cloud/contact)
-
-Keep tokens, personal information and project data out of public issues.
+- [Report a client issue](https://github.com/Egulu-Cloud/sdk-typescript/issues) with your SDK version and Node.js version. Include a minimal example using sample data.
+- For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
+- Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
