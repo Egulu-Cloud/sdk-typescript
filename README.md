@@ -12,11 +12,13 @@ Query the Egulu API from Node.js and page through resources with an async iterat
 
 ## Install
 
-Use Node.js 20 or later. This command installs the versioned release archive with npm. The SDK has no runtime dependencies.
+Use Node.js 20 or later. Install [@egulu/sdk from npm](https://www.npmjs.com/package/@egulu/sdk). The SDK includes TypeScript declarations and has no runtime dependencies.
 
 ```sh
-npm install https://github.com/Egulu-Cloud/sdk-typescript/releases/download/v0.1.0/egulu-sdk-0.1.0.tgz
+npm install @egulu/sdk
 ```
+
+With pnpm, run `pnpm add @egulu/sdk`. With Yarn, run `yarn add @egulu/sdk`.
 
 ## List available locations
 
@@ -25,7 +27,7 @@ Supply a short-lived Egulu access token through the `PLAT_ACCESS_TOKEN` environm
 Save the following as `locations.mjs`. The same imports work in a TypeScript project configured for ES modules.
 
 ```js
-import { Client, DefaultEguluCredential } from "egulu-sdk";
+import { Client, DefaultEguluCredential } from "@egulu/sdk";
 
 const client = new Client({
   baseUrl: "https://api.egulu.cloud",
